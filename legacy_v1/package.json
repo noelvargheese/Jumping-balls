@@ -1,0 +1,12 @@
+{
+  "name": "battle-wheels-neon",
+  "version": "1.0.0",
+  "description": "Neon-styled physics combat game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

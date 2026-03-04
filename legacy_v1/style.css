@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+:root {
+    --bg-color: #050510;
+    --grid-color: #1a1a2e;
+    --p1-color: #00ffff;
+    --p2-color: #ff00ff;
+    --text-color: #ffffff;
+    --ui-bg: rgba(255, 255, 255, 0.1);
+    --ui-border: rgba(255, 255, 255, 0.2);
+    --neon-glow: 0 0 10px;
+    --font-main: 'Orbitron', sans-serif;
+}
+
+body[data-theme='midnight'] {
+    --bg-color: #000000;
+    --grid-color: #111111;
+    --p1-color: #ffd700;
+    /* Gold */
+    --p2-color: #c0c0c0;
+    /* Silver */
+    --text-color: #ffffff;
+    --ui-bg: rgba(0, 0, 0, 0.5);
+    --ui-border: #333;
+    --neon-glow: 0 0 5px;
+}
+
+body[data-theme='minimal'] {
+    --bg-color: #f0f0f0;
+    --grid-color: #e0e0e0;
+    --p1-color: #ff6b6b;
+    /* Pastel Red */
+    --p2-color: #4ecdc4;
+    /* Pastel Cyan */
+    --text-color: #333333;
+    --ui-bg: rgba(255, 255, 255, 0.8);
+    --ui-border: #ccc;
+    --neon-glow: none;
+}
+
+#theme-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    /* Adjusted to not overlap P2 score which was right:20px */
+    z-index: 100;
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    color: var(--text-color);
+    padding: 10px 20px;
+    font-family: var(--font-main);
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#theme-btn:hover {
+    background: var(--p1-color);
+    color: #000;
+    box-shadow: 0 0 15px var(--p1-color);
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    overflow: hidden;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--text-color);
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+canvas {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    background: transparent;
+    /* Let grid show through or handle in JS */
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* Let clicks pass through to canvas if needed */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.score {
+    font-size: 2rem;
+    padding: 20px;
+    text-shadow: var(--neon-glow) currentColor;
+}
+
+#p1-score {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: var(--p1-color);
+}
+
+#p2-score {
+    position: absolute;
+    top: 70px;
+    /* Moved down to avoid theme button */
+    right: 20px;
+    color: var(--p2-color);
+}
+
+#message-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(10, 10, 20, 0.9);
+    padding: 60px;
+    border: 4px solid var(--p1-color);
+    border-radius: 20px;
+    box-shadow: 0 0 30px var(--p1-color), inset 0 0 20px var(--p2-color);
+    pointer-events: auto;
+    backdrop-filter: blur(5px);
+}
+
+#message-overlay h1 {
+    font-size: 5rem;
+    margin: 0 0 30px 0;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 10px #fff, 0 0 20px var(--p1-color), 0 0 30px var(--p2-color);
+    letter-spacing: 5px;
+}
+
+#message-overlay p {
+    font-size: 2rem;
+    color: #bbbbff;
+    animation: pulse 1.0s infinite alternate;
+    letter-spacing: 2px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.5;
+    }
+}
